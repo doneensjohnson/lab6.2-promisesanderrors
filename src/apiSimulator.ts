@@ -1,4 +1,5 @@
-export const fetchProductCatalog = (): Promise<
+export const fetchProductCatalog = ():
+ Promise<
   {
     id: number;
     name: string;
@@ -27,6 +28,13 @@ export const fetchProductCatalog = (): Promise<
     }, 1000);
   });
 };
+ fetchProductCatalog() 
+ .then((products)=>{
+        console.log(products);
+    })
+    .catch((error)=>{
+        console.error(error)
+    })
 
 export const fetchProductReviews = (
   productID: number,
@@ -55,7 +63,7 @@ export const fetchProductReviews = (
           },
           {
             id: 4,
-            rating: 3
+            rating: 5
           }
         ]);
       } else {
@@ -64,6 +72,14 @@ export const fetchProductReviews = (
     }, 1500);
   });
 };
+ fetchProductReviews(1) 
+ .then((reviews)=>{
+        console.log(reviews);
+    })
+    .catch((error)=>{
+        console.error(error)
+    })
+
 
 export const fetchSalesReport = (): Promise<{
   totalSales: number;
@@ -85,3 +101,10 @@ export const fetchSalesReport = (): Promise<{
     }, 1000);
   });
 };
+ fetchSalesReport() 
+ .then((salesReport)=>{
+        console.log(salesReport);
+    })
+    .catch((error)=>{
+        console.error(error)
+    })
