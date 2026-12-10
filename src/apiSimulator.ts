@@ -1,3 +1,16 @@
+class NetworkError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "NetworkError"
+  }
+}
+
+class DataError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DataError";
+  }
+}
 export const fetchProductCatalog = ():
  Promise<
   {
@@ -10,7 +23,8 @@ export const fetchProductCatalog = ():
     console.log("grabbing product data");
     setTimeout(() => {
       if (Math.random() < 0.8) {
-        resolve([
+        // resolve([
+          const products = [
           {
             id: 1,
             name: "Laptop",
@@ -21,9 +35,14 @@ export const fetchProductCatalog = ():
             name: "Headphones",
             price: 200,
           },
-        ]);
+        ];
+        if (products.some((product) => !product.name || !product.price)){
+          reject(new DataError("Missing product information"));
       } else {
-        reject("Failed to fetch product catalog");
+        resolve(products);
+      }
+    } else {
+        reject(new NetworkError("Failed to fetch product catalog"));
       }
     }, 1000);
   });
@@ -35,6 +54,10 @@ export const fetchProductCatalog = ():
     .catch((error)=>{
         console.error(error)
     })
+.finally(() =>{
+  console.log("API calls have been attempted")
+})
+
 
 export const fetchProductReviews = (
   productID: number,
@@ -48,7 +71,8 @@ export const fetchProductReviews = (
     console.log("grabbing product review");
     setTimeout(() => {
       if (Math.random() < 0.8) {
-        resolve([
+        // resolve([
+          const reviews = [
           {
             id: 1,
             rating: 4
@@ -64,10 +88,15 @@ export const fetchProductReviews = (
           {
             id: 4,
             rating: 5
-          }
-        ]);
+          },
+        ];
+         if (reviews.some((review) => !review.rating)) {
+          reject(new DataError("Missing rating"));
       } else {
-        reject(`Failed to fetch reviews for product ID ${productID}`);
+        resolve(reviews);
+      }
+      } else {
+        reject(new NetworkError (`Failed to fetch reviews for product ID ${productID}`));
       }
     }, 1500);
   });
@@ -79,6 +108,10 @@ export const fetchProductReviews = (
     .catch((error)=>{
         console.error(error)
     })
+    .finally(() =>{
+  console.log("API calls have been attempted")
+})
+
 
 
 export const fetchSalesReport = (): Promise<{
@@ -90,17 +123,28 @@ export const fetchSalesReport = (): Promise<{
     console.log("grabbing sales report");
     setTimeout(() => {
       if (Math.random() < 0.8) {
-        resolve({
-          totalSales: 1400,
-          unitsSold: 2,
-          averagePrice: 700,
-        });
+        // resolve({
+        const report = {
+          totalSales: 6000,
+          unitsSold: 12,
+          averagePrice: 500,
+        };
+   if (
+    report.totalSales === undefined || 
+    report.unitsSold === undefined ||
+    report.averagePrice === undefined
+  ) {
+          reject(new DataError("Missing sales information"));
       } else {
-        reject("Failed to fetch sales report");
+        resolve(report);
       }
-    }, 1000);
-  });
-};
+      
+      } else {
+reject(new NetworkError("Failed to fetch sales information")); 
+     }
+        }, 1000);
+        });
+        };
  fetchSalesReport() 
  .then((salesReport)=>{
         console.log(salesReport);
@@ -108,3 +152,6 @@ export const fetchSalesReport = (): Promise<{
     .catch((error)=>{
         console.error(error)
     })
+    .finally(() =>{
+  console.log("API calls have been attempted")
+        });
