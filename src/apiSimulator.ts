@@ -1,7 +1,7 @@
 class NetworkError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "NetworkError"
+    this.name = "NetworkError";
   }
 }
 
@@ -11,8 +11,7 @@ class DataError extends Error {
     this.name = "DataError";
   }
 }
-export const fetchProductCatalog = ():
- Promise<
+export const fetchProductCatalog = (): Promise<
   {
     id: number;
     name: string;
@@ -24,7 +23,7 @@ export const fetchProductCatalog = ():
     setTimeout(() => {
       if (Math.random() < 0.8) {
         // resolve([
-          const products = [
+        const products = [
           {
             id: 1,
             name: "Laptop",
@@ -36,28 +35,27 @@ export const fetchProductCatalog = ():
             price: 200,
           },
         ];
-        if (products.some((product) => !product.name || !product.price)){
+        if (products.some((product) => !product.name || !product.price)) {
           reject(new DataError("Missing product information"));
+        } else {
+          resolve(products);
+        }
       } else {
-        resolve(products);
-      }
-    } else {
         reject(new NetworkError("Failed to fetch product catalog"));
       }
     }, 1000);
   });
 };
- fetchProductCatalog() 
- .then((products)=>{
-        console.log(products);
-    })
-    .catch((error)=>{
-        console.error(error)
-    })
-.finally(() =>{
-  console.log("API calls have been attempted")
-})
-
+fetchProductCatalog()
+  .then((products) => {
+    console.log(products);
+  })
+  .catch((error) => {
+    console.error(error);
+  })
+  .finally(() => {
+    console.log("API calls have been attempted");
+  });
 
 export const fetchProductReviews = (
   productID: number,
@@ -72,47 +70,49 @@ export const fetchProductReviews = (
     setTimeout(() => {
       if (Math.random() < 0.8) {
         // resolve([
-          const reviews = [
+        const reviews = [
           {
             id: 1,
-            rating: 4
+            rating: 4,
           },
           {
             id: 2,
-            rating: 5
+            rating: 5,
           },
           {
             id: 3,
-            rating: 4
+            rating: 4,
           },
           {
             id: 4,
-            rating: 5
+            rating: 5,
           },
         ];
-         if (reviews.some((review) => !review.rating)) {
+        if (reviews.some((review) => !review.rating)) {
           reject(new DataError("Missing rating"));
+        } else {
+          resolve(reviews);
+        }
       } else {
-        resolve(reviews);
-      }
-      } else {
-        reject(new NetworkError (`Failed to fetch reviews for product ID ${productID}`));
+        reject(
+          new NetworkError(
+            `Failed to fetch reviews for product ID ${productID}`,
+          ),
+        );
       }
     }, 1500);
   });
 };
- fetchProductReviews(1) 
- .then((reviews)=>{
-        console.log(reviews);
-    })
-    .catch((error)=>{
-        console.error(error)
-    })
-    .finally(() =>{
-  console.log("API calls have been attempted")
-})
-
-
+fetchProductReviews(1)
+  .then((reviews) => {
+    console.log(reviews);
+  })
+  .catch((error) => {
+    console.error(error);
+  })
+  .finally(() => {
+    console.log("API calls have been attempted");
+  });
 
 export const fetchSalesReport = (): Promise<{
   totalSales: number;
@@ -129,29 +129,28 @@ export const fetchSalesReport = (): Promise<{
           unitsSold: 12,
           averagePrice: 500,
         };
-   if (
-    report.totalSales === undefined || 
-    report.unitsSold === undefined ||
-    report.averagePrice === undefined
-  ) {
+        if (
+          report.totalSales === undefined ||
+          report.unitsSold === undefined ||
+          report.averagePrice === undefined
+        ) {
           reject(new DataError("Missing sales information"));
+        } else {
+          resolve(report);
+        }
       } else {
-        resolve(report);
+        reject(new NetworkError("Failed to fetch sales information"));
       }
-      
-      } else {
-reject(new NetworkError("Failed to fetch sales information")); 
-     }
-        }, 1000);
-        });
-        };
- fetchSalesReport() 
- .then((salesReport)=>{
-        console.log(salesReport);
-    })
-    .catch((error)=>{
-        console.error(error)
-    })
-    .finally(() =>{
-  console.log("API calls have been attempted")
-        });
+    }, 1000);
+  });
+};
+fetchSalesReport()
+  .then((salesReport) => {
+    console.log(salesReport);
+  })
+  .catch((error) => {
+    console.error(error);
+  })
+  .finally(() => {
+    console.log("API calls have been attempted");
+  });
